@@ -50,26 +50,29 @@
   .hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
   .hero p { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .cta-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
-  .cta { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 3px; align-content: start;
-    padding: 18px 20px; border-radius: 18px; color: #fff; text-decoration: none; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
-  .cta::before { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none;
+  .grid.grid-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .msg { grid-column: 1 / -1; position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+    padding: 20px 24px; border-radius: 18px; color: #fff; box-shadow: var(--shadow); }
+  .msg::before { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none;
     background-image: radial-gradient(rgba(255,255,255,.8) 1px, transparent 1.4px); background-size: 16px 16px; }
-  .cta > * { position: relative; grid-column: 2; }
-  .cta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15,23,42,.25); }
+  .msg > * { position: relative; }
   .cta-prof { background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%); }
   .cta-edtech { background: linear-gradient(135deg, #9a3412 0%, #ea580c 50%, #db2777 100%); }
-  .cta-ic { grid-column: 1; grid-row: 1 / span 4; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  .cta-ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; align-self: start;
     background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
-  .cta-ic svg { width: 28px; height: 28px; }
+  .cta-ic svg { width: 30px; height: 30px; }
+  .msg-txt { display: grid; gap: 4px; }
   .cta-k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; opacity: .85; }
-  .cta b { font-size: 21px; line-height: 1.2; letter-spacing: -.01em; }
-  .cta-t { font-size: 15px; opacity: .92; }
-  .cta-go { margin-top: 8px; justify-self: start; background: #fff; color: #1e293b; font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+  .msg b { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+  .msg p { margin: 0; font-size: 15.5px; opacity: .93; max-width: 760px; }
+  .cta-go { white-space: nowrap; background: #fff; font-weight: 800; font-size: 14px; padding: 8px 16px; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(15,23,42,.2); transition: transform .15s; }
+  .cta-go:hover { transform: translateY(-2px); }
   .cta-edtech .cta-go { color: #9a3412; } .cta-prof .cta-go { color: #4338ca; }
   @media (max-width: 760px) {
-    .hero { padding: 20px 0 8px; } .hero .pills { display: none; } .cta-duo { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
-    .cta { padding: 14px 16px; } .cta b { font-size: 18px; } .cta-ic { width: 40px; height: 40px; } .cta-ic svg { width: 22px; height: 22px; }
+    .hero { padding: 20px 0 8px; } .grid.grid-duo { grid-template-columns: 1fr; }
+    .msg { grid-template-columns: auto 1fr; padding: 16px; gap: 12px; } .msg .cta-go { grid-column: 1 / -1; justify-self: start; }
+    .msg b { font-size: 18px; } .cta-ic { width: 42px; height: 42px; } .cta-ic svg { width: 24px; height: 24px; }
   }
   .pill { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; padding: 10px 0 30px; }
@@ -142,30 +145,12 @@
       <span class="pill" data-l="fr">Sans compte, aucune donnée envoyée</span><span class="pill" data-l="en">No account, no data sent</span>
       <span class="pill" data-l="fr">Export SCORM pour Moodle</span><span class="pill" data-l="en">SCORM export for Moodle</span>
     </div>
-    <div class="cta-duo">
-      <a class="cta cta-prof" href="about.html#formation">
-        <span class="cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9 12 14l8.5-4.05V16h1.5V9z" fill="currentColor"/><path d="M5.5 12.2v3.6c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-3.6L12 15.3z" fill="currentColor" opacity=".75"/></svg></span>
-        <span class="cta-k" data-l="fr">Enseignants, formateurs</span><span class="cta-k" data-l="en">Teachers and trainers</span>
-        <b data-l="fr">Créez vos propres applis avec l'IA.</b><b data-l="en">Build your own apps with AI.</b>
-        <span class="cta-t" data-l="fr">Toutes celles-ci sont faites avec la méthode que j'enseigne : de l'idée de cours à l'outil qui marche en classe.</span>
-        <span class="cta-t" data-l="en">Every tool here was built with the method I teach: from a lesson idea to a tool that works in class.</span>
-        <span class="cta-go" data-l="fr">Découvrir la formation →</span><span class="cta-go" data-l="en">About the training →</span>
-      </a>
-      <a class="cta cta-edtech" href="about.html#partenariats">
-        <span class="cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
-        <span class="cta-k" data-l="fr">EdTech, éditeurs, organismes</span><span class="cta-k" data-l="en">EdTech, publishers, training companies</span>
-        <b data-l="fr">Des prototypes déjà testés en classe.</b><b data-l="en">Prototypes already tested in class.</b>
-        <span class="cta-t" data-l="fr">Licence commerciale, marque blanche, scénarios sur mesure, paquets SCORM pour votre LMS.</span>
-        <span class="cta-t" data-l="en">Commercial license, white label, custom scenarios, SCORM packages for your LMS.</span>
-        <span class="cta-go" data-l="fr">Voir les partenariats →</span><span class="cta-go" data-l="en">See partnerships →</span>
-      </a>
-    </div>
   </section>
 
   <h2 class="pole" data-l="fr">Pour enseigner et former</h2><h2 class="pole" data-l="en">For teaching and training</h2>
   <p class="pole-sub" data-l="fr">Supérieur et formation professionnelle : faire manipuler la comptabilité, le droit, le SQL, concevoir ses propres modules.</p>
   <p class="pole-sub" data-l="en">Higher education and professional training: let learners handle bookkeeping, law and SQL, design your own modules.</p>
-  <section class="grid">
+  <section class="grid grid-duo">
     <a class="card" href="https://edu-fpar.github.io/accounting-lab/" data-href-en="https://edu-fpar.github.io/accounting-lab/en/">
       <img src="https://edu-fpar.github.io/accounting-lab/intro/visuels/fr/ouverture-16x9.png" data-src-en="https://edu-fpar.github.io/accounting-lab/intro/visuels/en/ouverture-16x9.png" alt="Accounting Lab" loading="lazy">
       <div class="body">
@@ -186,6 +171,16 @@
         <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
       </div>
     </a>
+    <div class="msg cta-prof">
+      <span class="cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9 12 14l8.5-4.05V16h1.5V9z" fill="currentColor"/><path d="M5.5 12.2v3.6c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-3.6L12 15.3z" fill="currentColor" opacity=".75"/></svg></span>
+      <div class="msg-txt">
+        <span class="cta-k" data-l="fr">Enseignants, formateurs</span><span class="cta-k" data-l="en">Teachers and trainers</span>
+        <b data-l="fr">Toutes ces applis sont faites avec la méthode que j'enseigne.</b><b data-l="en">Every app here was built with the method I teach.</b>
+        <p data-l="fr">Je forme les enseignants du supérieur et les formateurs à créer leurs propres outils pédagogiques avec l'IA : on part d'une idée de cours, on construit un prototype, on le teste en classe, puis on l'améliore. Pour un établissement, une équipe pédagogique ou un groupe de formateurs.</p>
+        <p data-l="en">I train higher-education teachers and trainers to build their own teaching tools with AI: start from a lesson idea, build a prototype, test it in class, then improve it. For an institution, a teaching team or a group of trainers.</p>
+      </div>
+      <a class="cta-go" href="#contact"><span data-l="fr">Me contacter ↓</span><span data-l="en">Get in touch ↓</span></a>
+    </div>
     <a class="card" href="https://edu-fpar.github.io/sql-lab/" data-href-en="https://edu-fpar.github.io/sql-lab/?lang=en#demo-en/intro">
       <img src="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/fr/cinema-sql.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/en/cinema-sql.png" alt="SQL Lab" loading="lazy">
       <div class="body">
@@ -206,6 +201,16 @@
         <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
       </div>
     </a>
+    <div class="msg cta-edtech">
+      <span class="cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+      <div class="msg-txt">
+        <span class="cta-k" data-l="fr">EdTech, éditeurs, organismes de formation</span><span class="cta-k" data-l="en">EdTech, publishers, training companies</span>
+        <b data-l="fr">Des prototypes déjà testés en classe, à prendre sous licence.</b><b data-l="en">Classroom-tested prototypes, ready to license.</b>
+        <p data-l="fr">Licence commerciale, y compris en marque blanche ; scénarios sur mesure (vos cas, votre droit, votre vocabulaire) ; paquets SCORM personnalisés et intégration dans votre LMS.</p>
+        <p data-l="en">Commercial license, white label included; custom scenarios (your cases, your jurisdiction, your terminology); tailored SCORM packages and integration into your LMS.</p>
+      </div>
+      <a class="cta-go" href="#contact"><span data-l="fr">Parlons-en ↓</span><span data-l="en">Let's talk ↓</span></a>
+    </div>
     <a class="card" href="https://edu-fpar.github.io/contract-lab/" data-href-en="https://edu-fpar.github.io/contract-lab/?lang=en">
       <img src="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/contract-lab.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/contract-lab-en.png" alt="Contract Lab" loading="lazy">
       <div class="body">
@@ -324,7 +329,7 @@
     <symbol id="s-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 0 0-3.3 20.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.6-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.3 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.5z"/></symbol>
   </defs>
 </svg>
-<footer class="wrap">
+<footer class="wrap" id="contact">
   <div class="foot-card">
     <div class="foot-who">
       <div class="foot-av" aria-hidden="true">FP</div>
