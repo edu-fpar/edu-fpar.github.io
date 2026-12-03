@@ -50,6 +50,8 @@
   .hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
   .hero p { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .offer { margin-top: 20px; max-width: 760px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 16px; }
+  .hero .offer p { font-size: 16px; color: var(--ink); }
   .pill { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; padding: 10px 0 30px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
@@ -99,20 +101,24 @@
       <span class="pill" data-l="fr">Export SCORM pour Moodle</span><span class="pill" data-l="en">SCORM export for Moodle</span>
       <span class="pill" data-l="fr">Scénarios générés par IA</span><span class="pill" data-l="en">AI-generated scenarios</span>
     </div>
+    <div class="offer">
+      <p data-l="fr"><b>🧑‍🏫 Tous ces outils ont été faits avec la méthode que j'enseigne.</b> Je forme les enseignants du supérieur à créer leurs propres outils avec l'IA, et les EdTech peuvent prendre ces prototypes testés en classe sous licence (y compris en marque blanche). <a href="https://www.linkedin.com/in/francois-parlant/">Parlons-en sur LinkedIn</a> · <a href="about.html">En savoir plus</a></p>
+      <p data-l="en"><b>🧑‍🏫 Every tool here was built with the method I teach.</b> I train higher-education teachers to build their own tools with AI, and EdTech companies can license these classroom-tested prototypes (white label included). <a href="https://www.linkedin.com/in/francois-parlant/">Let's talk on LinkedIn</a> · <a href="about.html">Learn more</a></p>
+    </div>
   </section>
 
   <h2 class="pole" data-l="fr">Pour enseigner et former</h2><h2 class="pole" data-l="en">For teaching and training</h2>
-  <p class="pole-sub" data-l="fr">Pour l'enseignement supérieur et la formation professionnelle : concevoir ses propres modules, faire manipuler le droit des sociétés, le droit du travail et le SQL, confronter les points de vue. Export SCORM pour Moodle ou tout autre LMS.</p>
-  <p class="pole-sub" data-l="en">For higher education and professional training: design your own modules, let learners handle company law, employment law and SQL, compare viewpoints. SCORM export for Moodle or any other LMS.</p>
+  <p class="pole-sub" data-l="fr">Pour l'enseignement supérieur et la formation professionnelle : concevoir ses propres modules, faire manipuler la comptabilité, le droit des sociétés, le droit du travail et le SQL, confronter les points de vue. Export SCORM pour Moodle ou tout autre LMS.</p>
+  <p class="pole-sub" data-l="en">For higher education and professional training: design your own modules, let learners handle bookkeeping, company law, employment law and SQL, compare viewpoints. SCORM export for Moodle or any other LMS.</p>
   <section class="grid">
-    <a class="card" href="https://edu-fpar.github.io/micro-learning-app/">
-      <img src="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-fr.webp" data-src-en="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-en.webp" alt="MicroLearn Studio" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/accounting-lab/" data-href-en="https://edu-fpar.github.io/accounting-lab/en/">
+      <img src="https://edu-fpar.github.io/accounting-lab/intro/visuels/fr/ouverture-16x9.png" data-src-en="https://edu-fpar.github.io/accounting-lab/intro/visuels/en/ouverture-16x9.png" alt="Accounting Lab" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Formateurs · toutes disciplines</span><span class="who" data-l="en">Trainers · any subject</span>
-        <h2>🎞 MicroLearn Studio</h2>
-        <p data-l="fr">Transformer un support de cours en diaporama interactif, exportable en SCORM.</p>
-        <p data-l="en">Turn your course material into an interactive slideshow, exportable as a SCORM package for any LMS.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <span class="who" data-l="fr">Comptabilité · BTS, DCG, licence</span><span class="who" data-l="en">Accounting · bookkeeping basics</span>
+        <h2>📒 Accounting Lab</h2>
+        <p data-l="fr">La compta, ça se joue : 13 jeux pour passer les écritures sans s'ennuyer (live commenté, swipe charge ou immo, webtoon, roue des comptes…), sur téléphone et ordinateur. Export SCORM. Aussi en anglais (FRS 102) et en espagnol (PGC).</p>
+        <p data-l="en">Bookkeeping, but you play it: 13 games to post entries without getting bored (live commentary, expense-or-asset swipe, webtoon, wheel of accounts…), on phone and computer. UK version (FRS 102), Spanish and French too. SCORM export.</p>
+        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
       </div>
     </a>
     <a class="card" href="https://edu-fpar.github.io/capital-lab/">
@@ -122,6 +128,26 @@
         <h2>◆ Capital Lab</h2>
         <p data-l="fr">Comment on peut contrôler une société en étant minoritaire : chaînes de participations, pactes, droits de vote double.</p>
         <p data-l="en">How you can control a company while being a minority shareholder: chains of holdings, pacts, double voting rights.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="https://edu-fpar.github.io/sql-lab/" data-href-en="https://edu-fpar.github.io/sql-lab/?lang=en#demo-en/intro">
+      <img src="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/fr/cinema-sql.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/en/cinema-sql.png" alt="SQL Lab" loading="lazy">
+      <div class="body">
+        <span class="who" data-l="fr">Gestion · DCG UE8 · BTS</span><span class="who" data-l="en">Business · information systems</span>
+        <h2>💾 SQL Lab</h2>
+        <p data-l="fr">S'entraîner aux requêtes SQL sur les annales du DCG : résultat comparé à l'attendu, diagnostic des erreurs, schéma relationnel et processus à construire, correction pas à pas animée.</p>
+        <p data-l="en">Practise SQL queries in the browser: results checked against the expected ones, error diagnosis, schema and process design questions, animated step-by-step solutions. English demo included.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="https://edu-fpar.github.io/micro-learning-app/">
+      <img src="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-fr.webp" data-src-en="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-en.webp" alt="MicroLearn Studio" loading="lazy">
+      <div class="body">
+        <span class="who" data-l="fr">Formateurs · toutes disciplines</span><span class="who" data-l="en">Trainers · any subject</span>
+        <h2>🎞 MicroLearn Studio</h2>
+        <p data-l="fr">Transformer un support de cours en diaporama interactif, exportable en SCORM.</p>
+        <p data-l="en">Turn your course material into an interactive slideshow, exportable as a SCORM package for any LMS.</p>
         <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
       </div>
     </a>
@@ -135,14 +161,15 @@
         <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
       </div>
     </a>
-    <a class="card" href="https://edu-fpar.github.io/sql-lab/" data-href-en="https://edu-fpar.github.io/sql-lab/?lang=en#demo-en/intro">
-      <img src="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/fr/cinema-sql.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/en/cinema-sql.png" alt="SQL Lab" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/team-project/" data-href-en="https://edu-fpar.github.io/team-project/en/">
+      <img src="https://edu-fpar.github.io/team-project/visuels/fr/captures/synoptique-jour.png" data-src-en="https://edu-fpar.github.io/team-project/visuels/en/captures/synoptique-jour.png" alt="Team Project" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Gestion · DCG UE8 · BTS</span><span class="who" data-l="en">Business · information systems</span>
-        <h2>💾 SQL Lab</h2>
-        <p data-l="fr">S'entraîner aux requêtes SQL sur les annales du DCG : résultat comparé à l'attendu, diagnostic des erreurs, schéma relationnel et processus à construire, correction pas à pas animée.</p>
-        <p data-l="en">Practise SQL queries in the browser: results checked against the expected ones, error diagnosis, schema and process design questions, animated step-by-step solutions. English demo included.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <span class="who" data-l="fr">Toutes disciplines · travail d'équipe</span><span class="who" data-l="en">Any subject · teamwork</span><span class="who" data-l="es">Todas las disciplinas · trabajo en equipo</span>
+        <h2>🤝 Team Project</h2>
+        <p data-l="fr">Faire travailler les étudiant.e.s comme une vraie équipe : chacun son rôle et ses messages, tour après tour ; une information non transmise change la suite. Cellule de crise, mission humanitaire, ou votre scénario écrit avec une IA.</p>
+        <p data-l="en">Make students work as a real team: each has a role and messages, round after round; information that is not passed on changes what happens next. Crisis unit, humanitarian mission, or your own scenario written with an AI.</p>
+        <p data-l="es">Hacer trabajar a los estudiantes como un equipo de verdad: cada uno con su rol y sus mensajes, ronda tras ronda; una información no transmitida cambia lo que viene después. Célula de crisis, misión humanitaria o tu propio escenario escrito con una IA.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
       </div>
     </a>
     <a class="card" href="https://edu-fpar.github.io/perspective-grid/">
@@ -199,6 +226,22 @@
         <p data-l="fr">14 parties d'échecs de légende à rejouer coup par coup : moments clés commentés, mode « Devinez le coup » pour la classe, questions préparées pour une IA, à vérifier sur l'échiquier.</p>
         <p data-l="en">14 legendary chess games to replay move by move: annotated key moments, a "Guess the move" mode for the class, ready-made questions to ask an AI, to check on the board.</p>
         <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
+      </div>
+    </a>
+  </section>
+
+  <h2 class="pole" data-l="fr">En cours de création</h2><h2 class="pole" data-l="en">Work in progress</h2>
+  <p class="pole-sub" data-l="fr">Des prototypes jouables, encore en chantier : vos retours sont les bienvenus.</p>
+  <p class="pole-sub" data-l="en">Playable prototypes, still being built: your feedback is welcome.</p>
+  <section class="grid">
+    <a class="card" href="https://edu-fpar.github.io/nego-manga/" data-href-en="https://edu-fpar.github.io/nego-manga/?lang=en">
+      <img src="https://edu-fpar.github.io/nego-manga/visuels/fr/og.png" data-src-en="https://edu-fpar.github.io/nego-manga/visuels/en/og.png" alt="Nego Manga" loading="lazy">
+      <div class="body">
+        <span class="who" data-l="fr">Négociation · commerce, achats, RH</span><span class="who" data-l="en">Negotiation · sales, purchasing, HR</span>
+        <h2>💥 Nego Manga</h2>
+        <p data-l="fr">S'entraîner à la négociation dans un manga vertical interactif : on lance un jeton (Colère, Silence, Si… alors…), la réaction se dessine case par case, et le profil caché de l'autre partie se devine. Français, anglais, espagnol ; export SCORM.</p>
+        <p data-l="en">Practise negotiation in an interactive vertical manga: throw a token (Anger, Silence, If… then…), watch the reaction drawn panel by panel, and guess the other party's hidden profile. English, French, Spanish; SCORM export.</p>
+        <span class="go" data-l="fr">Essayer →</span><span class="go" data-l="en">Try it →</span>
       </div>
     </a>
   </section>
