@@ -125,6 +125,9 @@
   .langs { display: inline-flex; gap: 4px; }
   .top .langs button { padding: 5px 8px; }
   .top .langs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .kicker { font-size: 15px; font-weight: 700; color: var(--accent); margin: 0 0 10px; text-transform: uppercase; letter-spacing: .05em; }
+  .scorm { font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 2px 7px; margin-left: auto; }
+  :root[data-theme="dark"] .scorm { background: #422006; color: #fcd34d; border-color: #92400e; }
 </style>
 </head>
 <body>
@@ -140,6 +143,7 @@
 
 <main class="wrap">
   <section class="hero">
+    <p class="kicker" data-l="fr">François Parlant · enseignant dans le supérieur, formateur à l’IA</p><p class="kicker" data-l="en">François Parlant · higher-education teacher, AI trainer</p><p class="kicker" data-l="es">François Parlant · docente de educación superior, formador en IA</p>
     <h1 data-l="fr">Des outils pour enseigner autrement : on manipule, on essaie, on comprend.</h1>
     <h1 data-l="en">Tools to teach differently: learners handle things, try, and understand.</h1><h1 data-l="es">Herramientas para enseñar de otra manera: se manipula, se prueba, se entiende.</h1>
     <div class="pills">
@@ -157,8 +161,8 @@
     <a class="card" href="https://edu-fpar.github.io/accounting-lab/" data-href-es="https://edu-fpar.github.io/accounting-lab/es/" data-href-en="https://edu-fpar.github.io/accounting-lab/en/">
       <img src="https://edu-fpar.github.io/accounting-lab/intro/visuels/fr/ouverture-16x9.png" data-src-es="https://edu-fpar.github.io/accounting-lab/intro/visuels/es/ouverture-16x9.png" data-src-en="https://edu-fpar.github.io/accounting-lab/intro/visuels/en/ouverture-16x9.png" alt="Accounting Lab" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Comptabilité · BTS, DCG, licence</span><span class="who" data-l="en">Accounting · bookkeeping basics</span><span class="who" data-l="es">Contabilidad · fundamentos</span>
-        <h2>📒 Accounting Lab</h2>
+        <span class="who" data-l="fr">Comptabilité · DCG, BTS, Bachelors, Master</span><span class="who" data-l="en">Accounting · bookkeeping basics</span><span class="who" data-l="es">Contabilidad · fundamentos</span>
+        <h2>📒 Accounting Lab <span class="scorm" title="Export SCORM">SCORM</span></h2>
         <p data-l="fr">La compta, ça se joue : 13 jeux pour passer les écritures sans s'ennuyer (live commenté, swipe charge ou immo, webtoon, roue des comptes…), sur téléphone et ordinateur. Export SCORM. Aussi en anglais (FRS 102) et en espagnol (PGC).</p>
         <p data-l="en">Bookkeeping, but you play it: 13 games to post entries without getting bored (live commentary, expense-or-asset swipe, webtoon, wheel of accounts…), on phone and computer. UK version (FRS 102), Spanish and French too. SCORM export.</p><p data-l="es">La contabilidad se juega: 13 juegos para registrar asientos sin aburrirse (directo comentado, swipe gasto o inmovilizado, webtoon, ruleta de cuentas…), en móvil y ordenador. Versión española (PGC), también en francés e inglés (FRS 102). Exportación SCORM.</p>
         <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span><span class="go" data-l="es">Jugar →</span>
@@ -198,7 +202,7 @@
       <img src="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-fr.webp" data-src-es="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-es.webp" data-src-en="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-en.webp" alt="MicroLearn Studio" loading="lazy">
       <div class="body">
         <span class="who" data-l="fr">Formateurs · toutes disciplines</span><span class="who" data-l="en">Trainers · any subject</span><span class="who" data-l="es">Formadores · todas las disciplinas</span>
-        <h2>🎞 MicroLearn Studio</h2>
+        <h2>🎞 MicroLearn Studio <span class="scorm" title="Export SCORM">SCORM</span></h2>
         <p data-l="fr">Transformer un support de cours en diaporama interactif, exportable en SCORM.</p>
         <p data-l="en">Turn your course material into an interactive slideshow, exportable as a SCORM package for any LMS.</p><p data-l="es">Convertir un material de curso en una presentación interactiva, exportable en SCORM para cualquier LMS.</p>
         <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
@@ -303,7 +307,7 @@
       <img src="https://edu-fpar.github.io/nego-manga/visuels/fr/og.png" data-src-es="https://edu-fpar.github.io/nego-manga/visuels/es/og.png" data-src-en="https://edu-fpar.github.io/nego-manga/visuels/en/og.png" alt="Nego Manga" loading="lazy">
       <div class="body">
         <span class="who" data-l="fr">Négociation · commerce, achats, RH</span><span class="who" data-l="en">Negotiation · sales, purchasing, HR</span><span class="who" data-l="es">Negociación · ventas, compras, RR. HH.</span>
-        <h2>💥 Nego Manga</h2>
+        <h2>💥 Nego Manga <span class="scorm" title="Export SCORM">SCORM</span></h2>
         <p data-l="fr">S'entraîner à la négociation dans un manga vertical interactif : on lance un jeton (Colère, Silence, Si… alors…), la réaction se dessine case par case, et le profil caché de l'autre partie se devine. Français, anglais, espagnol ; export SCORM.</p>
         <p data-l="en">Practise negotiation in an interactive vertical manga: throw a token (Anger, Silence, If… then…), watch the reaction drawn panel by panel, and guess the other party's hidden profile. English, French, Spanish; SCORM export.</p><p data-l="es">Practicar la negociación en un manga vertical interactivo: lanzas una ficha (Enfado, Silencio, Si… entonces…), la reacción se dibuja viñeta a viñeta y adivinas el perfil oculto de la otra parte. Español, francés, inglés; exportación SCORM.</p>
         <span class="go" data-l="fr">Essayer →</span><span class="go" data-l="en">Try it →</span><span class="go" data-l="es">Probar →</span>
