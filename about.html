@@ -14,8 +14,8 @@
     document.documentElement.setAttribute('data-theme', t);
     var l = null; try { l = localStorage.getItem('edu-fpar.lang'); } catch (e) {}
     var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'fr' || q === 'en') l = q;
-    if (l !== 'fr' && l !== 'en') l = /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+    if (q === 'fr' || q === 'en' || q === 'es') l = q;
+    if (l !== 'fr' && l !== 'en' && l !== 'es') { var nl = navigator.language || 'fr'; l = /^fr\b/i.test(nl) ? 'fr' : /^es\b/i.test(nl) ? 'es' : 'en'; }
     document.documentElement.setAttribute('lang', l);
   })();
 </script>
@@ -53,7 +53,10 @@
   .muted { color: var(--muted); font-size: 14px; }
   footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--muted); font-size: 14px; margin-top: 26px; }
   [data-l] { display: none; }
-  html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"] { display: revert; }
+  html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"], html[lang="es"] [data-l="es"] { display: revert; }
+  .langs { display: inline-flex; gap: 4px; }
+  .top .langs button { padding: 5px 8px; }
+  .top .langs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -61,51 +64,51 @@
   <div class="top">
     <a class="brand" href="./">🎓 edu-fpar</a>
     <div class="sp"></div>
-    <button id="lang" title="Language / langue"></button>
+    <span class="langs" role="group" aria-label="Langue / Language / Idioma"><button data-lang="fr" lang="fr" title="Français">FR</button><button data-lang="en" lang="en" title="English">EN</button><button data-lang="es" lang="es" title="Español">ES</button></span>
     <button id="theme" title="Mode jour / nuit — light / dark"></button>
   </div>
 </header>
 
 <main class="wrap">
-  <h1 data-l="fr">À propos</h1><h1 data-l="en">About</h1>
+  <h1 data-l="fr">À propos</h1><h1 data-l="en">About</h1><h1 data-l="es">Acerca de</h1>
   <p class="lead" data-l="fr">Qui conçoit ces outils, comment me joindre, ce que vous pouvez en faire et comment les citer.</p>
-  <p class="lead" data-l="en">Who builds these tools, how to reach me, what you may do with them, and how to cite them.</p>
+  <p class="lead" data-l="en">Who builds these tools, how to reach me, what you may do with them, and how to cite them.</p><p class="lead" data-l="es">Quién crea estas herramientas, cómo contactarme, qué puedes hacer con ellas y cómo citarlas.</p>
 
   <section class="box">
-    <h2 data-l="fr">👋 Qui suis-je ?</h2><h2 data-l="en">👋 Who am I?</h2>
+    <h2 data-l="fr">👋 Qui suis-je ?</h2><h2 data-l="en">👋 Who am I?</h2><h2 data-l="es">👋 ¿Quién soy?</h2>
     <p data-l="fr">Je m'appelle François Parlant, je suis formateur. Je conçois ces outils avec l'aide de l'IA, pour les enseignants, les formateurs et leurs élèves : on y manipule des notions au lieu de les mémoriser. Je publie aussi des tutoriels de bureautique sur ma chaîne YouTube <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous">« En parlant de bureautique, formez-vous »</a>.</p>
-    <p data-l="en">My name is François Parlant and I am a trainer. I build these tools with the help of AI, for teachers, trainers and their students: learners handle ideas instead of memorising them. I also publish office software tutorials (in French) on my YouTube channel <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous">"En parlant de bureautique, formez-vous"</a>.</p>
+    <p data-l="en">My name is François Parlant and I am a trainer. I build these tools with the help of AI, for teachers, trainers and their students: learners handle ideas instead of memorising them. I also publish office software tutorials (in French) on my YouTube channel <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous">"En parlant de bureautique, formez-vous"</a>.</p><p data-l="es">Me llamo François Parlant y soy formador. Creo estas herramientas con ayuda de la IA, para docentes, formadores y sus estudiantes: se manipulan las nociones en lugar de memorizarlas. También publico tutoriales de ofimática (en francés) en mi canal de YouTube <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous">«En parlant de bureautique, formez-vous»</a>.</p>
     <p data-l="fr">Tous les outils fonctionnent dans le navigateur, sans compte ni installation, et <b>n'envoient aucune donnée</b>.</p>
-    <p data-l="en">Every tool runs in the browser, with no account and no install, and <b>sends no data anywhere</b>.</p>
+    <p data-l="en">Every tool runs in the browser, with no account and no install, and <b>sends no data anywhere</b>.</p><p data-l="es">Todas las herramientas funcionan en el navegador, sin cuenta ni instalación, y <b>no envían ningún dato</b>.</p>
   </section>
 
   <section class="box" id="formation">
-    <h2 data-l="fr">🎓 Former vos enseignants</h2><h2 data-l="en">🎓 Training for your teachers</h2>
+    <h2 data-l="fr">🎓 Former vos enseignants</h2><h2 data-l="en">🎓 Training for your teachers</h2><h2 data-l="es">🎓 Formar a tus docentes</h2>
     <p data-l="fr">Tous les outils de ce site ont été faits avec la même méthode, et c'est elle que j'enseigne : je forme les enseignants du supérieur et les formateurs à créer leurs propres outils pédagogiques avec l'IA. On part d'une idée de cours, on construit un premier prototype, on le teste en classe, puis on l'améliore.</p>
-    <p data-l="en">Every tool on this site was built with the same method, and that is what I teach: I train higher-education teachers and trainers to build their own teaching tools with AI. We start from a lesson idea, build a first prototype, test it in class, then improve it.</p>
+    <p data-l="en">Every tool on this site was built with the same method, and that is what I teach: I train higher-education teachers and trainers to build their own teaching tools with AI. We start from a lesson idea, build a first prototype, test it in class, then improve it.</p><p data-l="es">Todas las herramientas de este sitio se hicieron con el mismo método, y es el que enseño: formo a docentes de educación superior y a formadores para crear sus propias herramientas pedagógicas con IA. Partimos de una idea de clase, construimos un primer prototipo, lo probamos en el aula y luego lo mejoramos.</p>
     <p data-l="fr">Pour un établissement, une équipe pédagogique ou un groupe de formateurs : écrivez-moi, on construit le programme ensemble.</p>
-    <p data-l="en">For an institution, a teaching team or a group of trainers: get in touch and we will design the programme together.</p>
-    <a class="btn" href="https://www.linkedin.com/in/francois-parlant/"><span data-l="fr">En parler sur LinkedIn</span><span data-l="en">Discuss it on LinkedIn</span></a>
+    <p data-l="en">For an institution, a teaching team or a group of trainers: get in touch and we will design the programme together.</p><p data-l="es">Para una institución, un equipo docente o un grupo de formadores: escríbeme y diseñamos el programa juntos.</p>
+    <a class="btn" href="https://www.linkedin.com/in/francois-parlant/"><span data-l="fr">En parler sur LinkedIn</span><span data-l="en">Discuss it on LinkedIn</span><span data-l="es">Hablarlo en LinkedIn</span></a>
   </section>
 
   <section class="box">
-    <h2 data-l="fr">✉️ Me contacter</h2><h2 data-l="en">✉️ Get in touch</h2>
+    <h2 data-l="fr">✉️ Me contacter</h2><h2 data-l="en">✉️ Get in touch</h2><h2 data-l="es">✉️ Contacto</h2>
     <p data-l="fr">Une question, une idée de scénario, un projet de partenariat : écrivez-moi sur LinkedIn.</p>
-    <p data-l="en">A question, an idea for a scenario, a partnership project: message me on LinkedIn.</p>
-    <a class="btn" href="https://www.linkedin.com/in/francois-parlant/"><span data-l="fr">Mon profil LinkedIn</span><span data-l="en">My LinkedIn profile</span></a>
+    <p data-l="en">A question, an idea for a scenario, a partnership project: message me on LinkedIn.</p><p data-l="es">Una pregunta, una idea de escenario, un proyecto de colaboración: escríbeme en LinkedIn.</p>
+    <a class="btn" href="https://www.linkedin.com/in/francois-parlant/"><span data-l="fr">Mon profil LinkedIn</span><span data-l="en">My LinkedIn profile</span><span data-l="es">Mi perfil de LinkedIn</span></a>
   </section>
 
   <section class="box">
-    <h2 data-l="fr">🏫 Vous l'utilisez en cours ?</h2><h2 data-l="en">🏫 Using it in class?</h2>
+    <h2 data-l="fr">🏫 Vous l'utilisez en cours ?</h2><h2 data-l="en">🏫 Using it in class?</h2><h2 data-l="es">🏫 ¿Lo usas en clase?</h2>
     <p data-l="fr">Comme les outils ne collectent aucune statistique, je ne sais pas qui s'en sert. Dites-moi simplement quel outil, avec quel public et ce que vous en avez pensé : ces retours m'aident à les améliorer et à les faire connaître.</p>
-    <p data-l="en">Since the tools collect no statistics, I don't know who uses them. Just tell me which tool, with which learners, and what you thought: this feedback helps me improve them and spread the word.</p>
-    <p><a href="https://www.linkedin.com/in/francois-parlant/">LinkedIn</a> · <a href="https://github.com/edu-fpar/edu-fpar/issues"><span data-l="fr">issue GitHub</span><span data-l="en">GitHub issue</span></a></p>
+    <p data-l="en">Since the tools collect no statistics, I don't know who uses them. Just tell me which tool, with which learners, and what you thought: this feedback helps me improve them and spread the word.</p><p data-l="es">Como las herramientas no recogen ninguna estadística, no sé quién las usa. Cuéntame simplemente qué herramienta, con qué público y qué te pareció: estos comentarios me ayudan a mejorarlas y a darlas a conocer.</p>
+    <p><a href="https://www.linkedin.com/in/francois-parlant/">LinkedIn</a> · <a href="https://github.com/edu-fpar/edu-fpar/issues"><span data-l="fr">issue GitHub</span><span data-l="en">GitHub issue</span><span data-l="es">issue de GitHub</span></a></p>
   </section>
 
   <section class="box">
-    <h2 data-l="fr">📄 Licence</h2><h2 data-l="en">📄 License</h2>
+    <h2 data-l="fr">📄 Licence</h2><h2 data-l="en">📄 License</h2><h2 data-l="es">📄 Licencia</h2>
     <p data-l="fr">Les outils sont sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">Creative Commons BY-NC-SA 4.0</a> :</p>
-    <p data-l="en">The tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0</a>:</p>
+    <p data-l="en">The tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0</a>:</p><p data-l="es">Las herramientas están bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">Creative Commons BY-NC-SA 4.0</a>:</p>
     <ul data-l="fr">
       <li><b>en classe et en formation</b>, par un enseignant ou un établissement : usage libre, en citant l'auteur ;</li>
       <li><b>adaptations</b> : permises, à partager sous la même licence ;</li>
@@ -115,13 +118,17 @@
       <li><b>in class and in training</b>, by a teacher or an institution: free to use, with credit to the author;</li>
       <li><b>adaptations</b>: allowed, shared under the same license;</li>
       <li><b>commercial use</b>: by agreement (see below).</li>
+    </ul><ul data-l="es">
+      <li><b>en clase y en formación</b>, por un docente o una institución: uso libre, citando al autor;</li>
+      <li><b>adaptaciones</b>: permitidas, compartidas con la misma licencia;</li>
+      <li><b>uso comercial</b>: previo acuerdo (ver más abajo).</li>
     </ul>
   </section>
 
   <section class="box" id="partenariats">
-    <h2 data-l="fr">🤝 Partenariats et usage commercial</h2><h2 data-l="en">🤝 Partnerships and commercial use</h2>
+    <h2 data-l="fr">🤝 Partenariats et usage commercial</h2><h2 data-l="en">🤝 Partnerships and commercial use</h2><h2 data-l="es">🤝 Colaboraciones y uso comercial</h2>
     <p data-l="fr">Organismes de formation, éditeurs, établissements : je peux vous proposer</p>
-    <p data-l="en">Training companies, publishers, institutions: I can offer</p>
+    <p data-l="en">Training companies, publishers, institutions: I can offer</p><p data-l="es">Centros de formación, editoriales, instituciones: puedo ofreceros</p>
     <ul data-l="fr">
       <li>une <b>licence commerciale</b>, y compris en marque blanche ;</li>
       <li>des <b>scénarios sur mesure</b> (vos cas, votre droit, votre vocabulaire) ;</li>
@@ -131,14 +138,18 @@
       <li>a <b>commercial license</b>, including white label;</li>
       <li><b>custom scenarios</b> (your cases, your jurisdiction, your terminology);</li>
       <li><b>tailored SCORM packages</b> and their integration into your LMS.</li>
+    </ul><ul data-l="es">
+      <li>una <b>licencia comercial</b>, también en marca blanca;</li>
+      <li><b>escenarios a medida</b> (vuestros casos, vuestro derecho, vuestro vocabulario);</li>
+      <li><b>paquetes SCORM personalizados</b> y su integración en vuestro LMS.</li>
     </ul>
-    <a class="btn" href="https://www.linkedin.com/in/francois-parlant/"><span data-l="fr">En parler sur LinkedIn</span><span data-l="en">Discuss it on LinkedIn</span></a>
+    <a class="btn" href="https://www.linkedin.com/in/francois-parlant/"><span data-l="fr">En parler sur LinkedIn</span><span data-l="en">Discuss it on LinkedIn</span><span data-l="es">Hablarlo en LinkedIn</span></a>
   </section>
 
   <section class="box" id="cite">
-    <h2 data-l="fr">📚 Comment citer</h2><h2 data-l="en">📚 How to cite</h2>
+    <h2 data-l="fr">📚 Comment citer</h2><h2 data-l="en">📚 How to cite</h2><h2 data-l="es">📚 Cómo citar</h2>
     <p data-l="fr">Dans un article, un syllabus ou un support de cours (format APA) :</p>
-    <p data-l="en">In a paper, a syllabus or course materials (APA style):</p>
+    <p data-l="en">In a paper, a syllabus or course materials (APA style):</p><p data-l="es">En un artículo, un programa de curso o un material didáctico (formato APA):</p>
     <ul class="cite" data-l="fr">
       <li>Parlant, F. (2026). <i>Contract Lab</i> [Logiciel pédagogique]. https://github.com/edu-fpar/contract-lab</li>
       <li>Parlant, F. (2026). <i>Capital Lab</i> [Logiciel pédagogique]. https://github.com/edu-fpar/capital-lab</li>
@@ -156,26 +167,35 @@
       <li>Parlant, F. (2026). <i>SQL Lab</i> [Educational software]. https://github.com/edu-fpar/sql-lab</li>
       <li>Parlant, F. (2026). <i>Star Nav</i> [Educational software]. https://github.com/edu-fpar/star-nav</li>
       <li>Parlant, F. (2026). <i>Chess Famous Games</i> [Educational software]. https://github.com/edu-fpar/chess-famous-games</li>
+    </ul><ul class="cite" data-l="es">
+      <li>Parlant, F. (2026). <i>Contract Lab</i> [Software educativo]. https://github.com/edu-fpar/contract-lab</li>
+      <li>Parlant, F. (2026). <i>Capital Lab</i> [Software educativo]. https://github.com/edu-fpar/capital-lab</li>
+      <li>Parlant, F. (2026). <i>MicroLearn Studio</i> [Software educativo]. https://github.com/edu-fpar/micro-learning-app</li>
+      <li>Parlant, F. (2026). <i>Perspective Grid (Regards croisés)</i> [Software educativo]. https://github.com/edu-fpar/perspective-grid</li>
+      <li>Parlant, F. (2026). <i>SQL Lab</i> [Software educativo]. https://github.com/edu-fpar/sql-lab</li>
+      <li>Parlant, F. (2026). <i>Star Nav</i> [Software educativo]. https://github.com/edu-fpar/star-nav</li>
+      <li>Parlant, F. (2026). <i>Chess Famous Games</i> [Software educativo]. https://github.com/edu-fpar/chess-famous-games</li>
     </ul>
     <p class="muted" data-l="fr">Sur GitHub, le bouton « Cite this repository » de chaque dépôt donne aussi ces références en APA et BibTeX.</p>
-    <p class="muted" data-l="en">On GitHub, each repository's "Cite this repository" button also gives these references in APA and BibTeX.</p>
+    <p class="muted" data-l="en">On GitHub, each repository's "Cite this repository" button also gives these references in APA and BibTeX.</p><p class="muted" data-l="es">En GitHub, el botón «Cite this repository» de cada repositorio también da estas referencias en APA y BibTeX.</p>
   </section>
 </main>
 
 <footer class="wrap">
-  <p><a href="./">← <span data-l="fr">Tous les outils</span><span data-l="en">All tools</span></a> · © 2026 François Parlant · <a href="https://github.com/edu-fpar">GitHub edu-fpar</a></p>
+  <p><a href="./">← <span data-l="fr">Tous les outils</span><span data-l="en">All tools</span><span data-l="es">Todas las herramientas</span></a> · © 2026 François Parlant · <a href="https://github.com/edu-fpar">GitHub edu-fpar</a></p>
 </footer>
 
 <script>
   (function () {
-    var html = document.documentElement, lb = document.getElementById('lang'), tb = document.getElementById('theme');
+    var html = document.documentElement, tb = document.getElementById('theme'), lbs = document.querySelectorAll('[data-lang]');
     function paint() {
       var en = html.lang === 'en';
-      lb.textContent = en ? 'FR' : 'EN';
+      var lg = html.lang;
+      lbs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lg ? 'true' : 'false'); });
       tb.textContent = html.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-      document.title = en ? 'About — edu-fpar' : 'À propos — edu-fpar';
+      document.title = lg === 'es' ? 'Acerca de — edu-fpar' : en ? 'About — edu-fpar' : 'À propos — edu-fpar';
     }
-    lb.onclick = function () { html.lang = html.lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('edu-fpar.lang', html.lang); } catch (e) {} paint(); };
+    lbs.forEach(function (b) { b.onclick = function () { html.lang = b.dataset.lang; try { localStorage.setItem('edu-fpar.lang', html.lang); } catch (e) {} paint(); }; });
     tb.onclick = function () { var d = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; html.setAttribute('data-theme', d); try { localStorage.setItem('edu-fpar.theme', d); } catch (e) {} paint(); };
     paint();
   })();

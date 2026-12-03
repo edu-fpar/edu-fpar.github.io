@@ -20,8 +20,8 @@
     document.documentElement.setAttribute('data-theme', t);
     var l = null; try { l = localStorage.getItem('edu-fpar.lang'); } catch (e) {}
     var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'fr' || q === 'en') l = q;
-    if (l !== 'fr' && l !== 'en') l = /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+    if (q === 'fr' || q === 'en' || q === 'es') l = q;
+    if (l !== 'fr' && l !== 'en' && l !== 'es') { var nl = navigator.language || 'fr'; l = /^fr\b/i.test(nl) ? 'fr' : /^es\b/i.test(nl) ? 'es' : 'en'; }
     document.documentElement.setAttribute('lang', l);
   })();
 </script>
@@ -121,7 +121,10 @@
   .foot-legal a:hover { color: var(--accent); }
   @media (max-width: 600px) { .foot-card { padding: 18px; } .foot-card::after { font-size: 64px; } }
   [data-l] { display: none; }
-  html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"] { display: revert; }
+  html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"], html[lang="es"] [data-l="es"] { display: revert; }
+  .langs { display: inline-flex; gap: 4px; }
+  .top .langs button { padding: 5px 8px; }
+  .top .langs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -129,8 +132,8 @@
   <div class="top">
     <div class="brand">🎓 edu-fpar</div>
     <div class="sp"></div>
-    <a class="nav" href="about.html"><span data-l="fr">À propos</span><span data-l="en">About</span></a>
-    <button id="lang" title="Language / langue"></button>
+    <a class="nav" href="about.html"><span data-l="fr">À propos</span><span data-l="en">About</span><span data-l="es">Acerca de</span></a>
+    <span class="langs" role="group" aria-label="Langue / Language / Idioma"><button data-lang="fr" lang="fr" title="Français">FR</button><button data-lang="en" lang="en" title="English">EN</button><button data-lang="es" lang="es" title="Español">ES</button></span>
     <button id="theme" title="Mode jour / nuit — light / dark"></button>
   </div>
 </header>
@@ -138,87 +141,87 @@
 <main class="wrap">
   <section class="hero">
     <h1 data-l="fr">Des outils pour enseigner autrement : on manipule, on essaie, on comprend.</h1>
-    <h1 data-l="en">Tools to teach differently: learners handle things, try, and understand.</h1>
+    <h1 data-l="en">Tools to teach differently: learners handle things, try, and understand.</h1><h1 data-l="es">Herramientas para enseñar de otra manera: se manipula, se prueba, se entiende.</h1>
     <div class="pills">
-      <span class="pill" data-l="fr">Gratuit</span><span class="pill" data-l="en">Free</span>
-      <span class="pill" data-l="fr">Ordinateur et téléphone</span><span class="pill" data-l="en">Desktop and phone</span>
-      <span class="pill" data-l="fr">Sans compte, aucune donnée envoyée</span><span class="pill" data-l="en">No account, no data sent</span>
-      <span class="pill" data-l="fr">Export SCORM pour Moodle</span><span class="pill" data-l="en">SCORM export for Moodle</span>
+      <span class="pill" data-l="fr">Gratuit</span><span class="pill" data-l="en">Free</span><span class="pill" data-l="es">Gratis</span>
+      <span class="pill" data-l="fr">Ordinateur et téléphone</span><span class="pill" data-l="en">Desktop and phone</span><span class="pill" data-l="es">Ordenador y móvil</span>
+      <span class="pill" data-l="fr">Sans compte, aucune donnée envoyée</span><span class="pill" data-l="en">No account, no data sent</span><span class="pill" data-l="es">Sin cuenta, sin envío de datos</span>
+      <span class="pill" data-l="fr">Export SCORM pour Moodle</span><span class="pill" data-l="en">SCORM export for Moodle</span><span class="pill" data-l="es">Exportación SCORM para Moodle</span>
     </div>
   </section>
 
-  <h2 class="pole" data-l="fr">Pour enseigner et former</h2><h2 class="pole" data-l="en">For teaching and training</h2>
+  <h2 class="pole" data-l="fr">Pour enseigner et former</h2><h2 class="pole" data-l="en">For teaching and training</h2><h2 class="pole" data-l="es">Para enseñar y formar</h2>
   <p class="pole-sub" data-l="fr">Supérieur et formation professionnelle : faire manipuler la comptabilité, le droit, le SQL, concevoir ses propres modules.</p>
-  <p class="pole-sub" data-l="en">Higher education and professional training: let learners handle bookkeeping, law and SQL, design your own modules.</p>
+  <p class="pole-sub" data-l="en">Higher education and professional training: let learners handle bookkeeping, law and SQL, design your own modules.</p><p class="pole-sub" data-l="es">Educación superior y formación profesional: hacer manipular la contabilidad, el derecho y el SQL, diseñar tus propios módulos.</p>
   <section class="grid grid-duo">
-    <a class="card" href="https://edu-fpar.github.io/accounting-lab/" data-href-en="https://edu-fpar.github.io/accounting-lab/en/">
-      <img src="https://edu-fpar.github.io/accounting-lab/intro/visuels/fr/ouverture-16x9.png" data-src-en="https://edu-fpar.github.io/accounting-lab/intro/visuels/en/ouverture-16x9.png" alt="Accounting Lab" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/accounting-lab/" data-href-es="https://edu-fpar.github.io/accounting-lab/es/" data-href-en="https://edu-fpar.github.io/accounting-lab/en/">
+      <img src="https://edu-fpar.github.io/accounting-lab/intro/visuels/fr/ouverture-16x9.png" data-src-es="https://edu-fpar.github.io/accounting-lab/intro/visuels/es/ouverture-16x9.png" data-src-en="https://edu-fpar.github.io/accounting-lab/intro/visuels/en/ouverture-16x9.png" alt="Accounting Lab" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Comptabilité · BTS, DCG, licence</span><span class="who" data-l="en">Accounting · bookkeeping basics</span>
+        <span class="who" data-l="fr">Comptabilité · BTS, DCG, licence</span><span class="who" data-l="en">Accounting · bookkeeping basics</span><span class="who" data-l="es">Contabilidad · fundamentos</span>
         <h2>📒 Accounting Lab</h2>
         <p data-l="fr">La compta, ça se joue : 13 jeux pour passer les écritures sans s'ennuyer (live commenté, swipe charge ou immo, webtoon, roue des comptes…), sur téléphone et ordinateur. Export SCORM. Aussi en anglais (FRS 102) et en espagnol (PGC).</p>
-        <p data-l="en">Bookkeeping, but you play it: 13 games to post entries without getting bored (live commentary, expense-or-asset swipe, webtoon, wheel of accounts…), on phone and computer. UK version (FRS 102), Spanish and French too. SCORM export.</p>
-        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
+        <p data-l="en">Bookkeeping, but you play it: 13 games to post entries without getting bored (live commentary, expense-or-asset swipe, webtoon, wheel of accounts…), on phone and computer. UK version (FRS 102), Spanish and French too. SCORM export.</p><p data-l="es">La contabilidad se juega: 13 juegos para registrar asientos sin aburrirse (directo comentado, swipe gasto o inmovilizado, webtoon, ruleta de cuentas…), en móvil y ordenador. Versión española (PGC), también en francés e inglés (FRS 102). Exportación SCORM.</p>
+        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span><span class="go" data-l="es">Jugar →</span>
       </div>
     </a>
-    <a class="card" href="https://edu-fpar.github.io/capital-lab/">
-      <img src="https://raw.githubusercontent.com/edu-fpar/capital-lab/main/capital-lab-libre.png" alt="Capital Lab" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/capital-lab/" data-href-es="https://edu-fpar.github.io/capital-lab/es/">
+      <img src="https://raw.githubusercontent.com/edu-fpar/capital-lab/main/capital-lab-libre.png" data-src-es="https://raw.githubusercontent.com/edu-fpar/capital-lab/main/intro/visuels/es/ouverture-16x9.png" alt="Capital Lab" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Finance · droit des sociétés</span><span class="who" data-l="en">Finance · company law</span>
+        <span class="who" data-l="fr">Finance · droit des sociétés</span><span class="who" data-l="en">Finance · company law</span><span class="who" data-l="es">Finanzas · derecho de sociedades</span>
         <h2>◆ Capital Lab</h2>
         <p data-l="fr">Comment on peut contrôler une société en étant minoritaire : chaînes de participations, pactes, droits de vote double.</p>
-        <p data-l="en">How you can control a company while being a minority shareholder: chains of holdings, pacts, double voting rights.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <p data-l="en">How you can control a company while being a minority shareholder: chains of holdings, pacts, double voting rights.</p><p data-l="es">Cómo se puede controlar una sociedad siendo minoritario: cadenas de participaciones, pactos, derechos de voto doble.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
       </div>
     </a>
     <div class="msg cta-prof">
       <span class="cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9 12 14l8.5-4.05V16h1.5V9z" fill="currentColor"/><path d="M5.5 12.2v3.6c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-3.6L12 15.3z" fill="currentColor" opacity=".75"/></svg></span>
       <div class="msg-txt">
-        <span class="cta-k" data-l="fr">Enseignants, formateurs</span><span class="cta-k" data-l="en">Teachers and trainers</span>
-        <b data-l="fr">Vous aussi, créez des applis comme celles-ci.</b><b data-l="en">You can build apps like these too.</b>
+        <span class="cta-k" data-l="fr">Enseignants, formateurs</span><span class="cta-k" data-l="en">Teachers and trainers</span><span class="cta-k" data-l="es">Docentes y formadores</span>
+        <b data-l="fr">Vous aussi, créez des applis comme celles-ci.</b><b data-l="en">You can build apps like these too.</b><b data-l="es">Tú también puedes crear aplicaciones como estas.</b>
         <p data-l="fr">En une journée, apprenez à transformer une idée de cours en outil qui marche en classe, avec l'IA et sans savoir coder. Pour votre établissement, votre équipe pédagogique ou votre groupe de formateurs.</p>
-        <p data-l="en">In one day, learn to turn a lesson idea into a tool that works in class, with AI and no coding skills. For your institution, your teaching team or your group of trainers.</p>
+        <p data-l="en">In one day, learn to turn a lesson idea into a tool that works in class, with AI and no coding skills. For your institution, your teaching team or your group of trainers.</p><p data-l="es">En un día, aprende a convertir una idea de clase en una herramienta que funciona en el aula, con IA y sin saber programar. Para tu institución, tu equipo docente o tu grupo de formadores.</p>
       </div>
-      <a class="cta-go" href="#contact"><span data-l="fr">Je veux apprendre ↓</span><span data-l="en">I want to learn ↓</span></a>
+      <a class="cta-go" href="#contact"><span data-l="fr">Je veux apprendre ↓</span><span data-l="en">I want to learn ↓</span><span data-l="es">Quiero aprender ↓</span></a>
     </div>
-    <a class="card" href="https://edu-fpar.github.io/sql-lab/" data-href-en="https://edu-fpar.github.io/sql-lab/?lang=en#demo-en/intro">
-      <img src="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/fr/cinema-sql.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/en/cinema-sql.png" alt="SQL Lab" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/sql-lab/" data-href-es="https://edu-fpar.github.io/sql-lab/es/" data-href-en="https://edu-fpar.github.io/sql-lab/?lang=en#demo-en/intro">
+      <img src="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/fr/cinema-sql.png" data-src-es="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/es/cinema-sql.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/sql-lab/main/docs/img/en/cinema-sql.png" alt="SQL Lab" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Gestion · DCG UE8 · BTS</span><span class="who" data-l="en">Business · information systems</span>
+        <span class="who" data-l="fr">Gestion · DCG UE8 · BTS</span><span class="who" data-l="en">Business · information systems</span><span class="who" data-l="es">Gestión · sistemas de información</span>
         <h2>💾 SQL Lab</h2>
         <p data-l="fr">S'entraîner aux requêtes SQL sur les annales du DCG : résultat comparé à l'attendu, diagnostic des erreurs, schéma relationnel et processus à construire, correction pas à pas animée.</p>
-        <p data-l="en">Practise SQL queries in the browser: results checked against the expected ones, error diagnosis, schema and process design questions, animated step-by-step solutions. English demo included.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <p data-l="en">Practise SQL queries in the browser: results checked against the expected ones, error diagnosis, schema and process design questions, animated step-by-step solutions. English demo included.</p><p data-l="es">Practicar consultas SQL en el navegador: resultado comparado con el esperado, diagnóstico de errores, esquema relacional y procesos por construir, corrección animada paso a paso. Con versión en español.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
       </div>
     </a>
-    <a class="card" href="https://edu-fpar.github.io/micro-learning-app/">
-      <img src="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-fr.webp" data-src-en="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-en.webp" alt="MicroLearn Studio" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/micro-learning-app/" data-href-es="https://edu-fpar.github.io/micro-learning-app/es/">
+      <img src="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-fr.webp" data-src-es="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-es.webp" data-src-en="https://raw.githubusercontent.com/edu-fpar/micro-learning-app/main/docs/images/studio-en.webp" alt="MicroLearn Studio" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Formateurs · toutes disciplines</span><span class="who" data-l="en">Trainers · any subject</span>
+        <span class="who" data-l="fr">Formateurs · toutes disciplines</span><span class="who" data-l="en">Trainers · any subject</span><span class="who" data-l="es">Formadores · todas las disciplinas</span>
         <h2>🎞 MicroLearn Studio</h2>
         <p data-l="fr">Transformer un support de cours en diaporama interactif, exportable en SCORM.</p>
-        <p data-l="en">Turn your course material into an interactive slideshow, exportable as a SCORM package for any LMS.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <p data-l="en">Turn your course material into an interactive slideshow, exportable as a SCORM package for any LMS.</p><p data-l="es">Convertir un material de curso en una presentación interactiva, exportable en SCORM para cualquier LMS.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
       </div>
     </a>
     <div class="msg cta-edtech">
       <span class="cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
       <div class="msg-txt">
-        <span class="cta-k" data-l="fr">EdTech, éditeurs, organismes de formation</span><span class="cta-k" data-l="en">EdTech, publishers, training companies</span>
-        <b data-l="fr">Des prototypes déjà testés en classe, à prendre sous licence.</b><b data-l="en">Classroom-tested prototypes, ready to license.</b>
+        <span class="cta-k" data-l="fr">EdTech, éditeurs, organismes de formation</span><span class="cta-k" data-l="en">EdTech, publishers, training companies</span><span class="cta-k" data-l="es">EdTech, editoriales, centros de formación</span>
+        <b data-l="fr">Des prototypes déjà testés en classe, à prendre sous licence.</b><b data-l="en">Classroom-tested prototypes, ready to license.</b><b data-l="es">Prototipos ya probados en el aula, disponibles bajo licencia.</b>
         <p data-l="fr">Licence commerciale, y compris en marque blanche ; scénarios sur mesure (vos cas, votre droit, votre vocabulaire) ; paquets SCORM personnalisés et intégration dans votre LMS.</p>
-        <p data-l="en">Commercial license, white label included; custom scenarios (your cases, your jurisdiction, your terminology); tailored SCORM packages and integration into your LMS.</p>
+        <p data-l="en">Commercial license, white label included; custom scenarios (your cases, your jurisdiction, your terminology); tailored SCORM packages and integration into your LMS.</p><p data-l="es">Licencia comercial, también en marca blanca; escenarios a medida (tus casos, tu derecho, tu vocabulario); paquetes SCORM personalizados e integración en tu LMS.</p>
       </div>
-      <a class="cta-go" href="#contact"><span data-l="fr">Parlons-en ↓</span><span data-l="en">Let's talk ↓</span></a>
+      <a class="cta-go" href="#contact"><span data-l="fr">Parlons-en ↓</span><span data-l="en">Let's talk ↓</span><span data-l="es">Hablemos ↓</span></a>
     </div>
-    <a class="card" href="https://edu-fpar.github.io/contract-lab/" data-href-en="https://edu-fpar.github.io/contract-lab/?lang=en">
-      <img src="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/contract-lab.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/visuels/en/captures/cinema-question.png" alt="Contract Lab" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/contract-lab/" data-href-es="https://edu-fpar.github.io/contract-lab/es/" data-href-en="https://edu-fpar.github.io/contract-lab/?lang=en">
+      <img src="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/contract-lab.png" data-src-es="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/visuels/es/captures/cinema-question.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/contract-lab/main/visuels/en/captures/cinema-question.png" alt="Contract Lab" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">RH · droit du travail</span><span class="who" data-l="en">HR · employment law</span>
+        <span class="who" data-l="fr">RH · droit du travail</span><span class="who" data-l="en">HR · employment law</span><span class="who" data-l="es">RR. HH. · derecho laboral</span>
         <h2>📜 Contract Lab</h2>
         <p data-l="fr">Construire un contrat de travail clause par clause, voir les garde-fous qui rendent une clause valable et les incompatibilités, dérouler licenciements, ruptures conventionnelles et démissions.</p>
-        <p data-l="en">Build an employment contract clause by clause, see which safeguards make a clause valid, and walk through dismissals and other terminations step by step. French law and English law.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <p data-l="en">Build an employment contract clause by clause, see which safeguards make a clause valid, and walk through dismissals and other terminations step by step. French law and English law.</p><p data-l="es">Construir un contrato de trabajo cláusula por cláusula, ver qué garantías hacen válida una cláusula y recorrer paso a paso despidos y otras extinciones. Derecho español, francés e inglés.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
       </div>
     </a>
     <!-- Team Project : à remettre quand https://edu-fpar.github.io/team-project/ sera en ligne
@@ -234,86 +237,86 @@
       </div>
     </a>
     -->
-    <a class="card" href="https://edu-fpar.github.io/perspective-grid/">
-      <img src="https://raw.githubusercontent.com/edu-fpar/perspective-grid/main/docs/images/comparaison-devoilement-fr.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/perspective-grid/main/visuels/en/captures/progressive-reveal-en.png" alt="Regards croisés / Perspective Grid" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/perspective-grid/" data-href-es="https://edu-fpar.github.io/perspective-grid/es/">
+      <img src="https://raw.githubusercontent.com/edu-fpar/perspective-grid/main/visuels/fr/captures/comparison-fr.png" data-src-es="https://raw.githubusercontent.com/edu-fpar/perspective-grid/main/visuels/es/captures/comparison-es.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/perspective-grid/main/visuels/en/captures/comparison-en.png" alt="Regards croisés / Perspective Grid" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Toutes disciplines</span><span class="who" data-l="en">Any subject</span>
-        <h2>🔀 <span data-l="fr">Regards croisés</span><span data-l="en">Perspective Grid</span></h2>
+        <span class="who" data-l="fr">Toutes disciplines</span><span class="who" data-l="en">Any subject</span><span class="who" data-l="es">Todas las disciplinas</span>
+        <h2>🔀 <span data-l="fr">Regards croisés</span><span data-l="en">Perspective Grid</span><span data-l="es">Miradas cruzadas</span></h2>
         <p data-l="fr">Comment plusieurs points de vue classent différemment les mêmes éléments. Une grille se crée avec n'importe quelle IA.</p>
-        <p data-l="en">How different viewpoints rank the same items differently. Any AI can build a grid for you.</p>
-        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span>
+        <p data-l="en">How different viewpoints rank the same items differently. Any AI can build a grid for you.</p><p data-l="es">Cómo varios puntos de vista clasifican de forma distinta los mismos elementos. Cualquier IA puede crear una cuadrícula.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
       </div>
     </a>
   </section>
 
-  <h2 class="pole" data-l="fr">Apprendre en jouant</h2><h2 class="pole" data-l="en">Learning through play</h2>
+  <h2 class="pole" data-l="fr">Apprendre en jouant</h2><h2 class="pole" data-l="en">Learning through play</h2><h2 class="pole" data-l="es">Aprender jugando</h2>
   <p class="pole-sub" data-l="fr">Des jeux pour construire l'intuition avant les formules : sciences pour les enfants, musique et échecs à tout âge.</p>
-  <p class="pole-sub" data-l="en">Games that build intuition before formulas: science for children, music and chess at any age.</p>
+  <p class="pole-sub" data-l="en">Games that build intuition before formulas: science for children, music and chess at any age.</p><p class="pole-sub" data-l="es">Juegos para construir la intuición antes de las fórmulas: ciencias para los niños, música y ajedrez a cualquier edad.</p>
   <section class="grid">
-    <a class="card" href="https://edu-fpar.github.io/star-nav/#niveau-1" data-href-en="https://edu-fpar.github.io/star-nav/#level-1">
-      <img src="https://raw.githubusercontent.com/edu-fpar/star-nav/main/screenshots/hero-fr.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/star-nav/main/screenshots/hero-en.png" alt="Star Nav" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/star-nav/#niveau-1" data-href-es="https://edu-fpar.github.io/star-nav/es/#nivel-1" data-href-en="https://edu-fpar.github.io/star-nav/#level-1">
+      <img src="https://raw.githubusercontent.com/edu-fpar/star-nav/main/screenshots/hero-fr.png" data-src-es="https://raw.githubusercontent.com/edu-fpar/star-nav/main/visuels/es/captures/hero-es.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/star-nav/main/screenshots/hero-en.png" alt="Star Nav" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Dès 8 ans · physique</span><span class="who" data-l="en">Age 8+ · physics</span>
+        <span class="who" data-l="fr">Dès 8 ans · physique</span><span class="who" data-l="en">Age 8+ · physics</span><span class="who" data-l="es">Desde 8 años · física</span>
         <h2>🚀 Star Nav</h2>
         <p data-l="fr">La gravité et les trajectoires sans une seule équation : on essaie, on regarde, on corrige, en 31 niveaux de navigation spatiale.</p>
-        <p data-l="en">Gravity and trajectories without a single equation: try, watch, adjust, in 31 levels of space navigation.</p>
-        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
+        <p data-l="en">Gravity and trajectories without a single equation: try, watch, adjust, in 31 levels of space navigation.</p><p data-l="es">La gravedad y las trayectorias sin una sola ecuación: se prueba, se observa, se corrige, en 31 niveles de navegación espacial.</p>
+        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span><span class="go" data-l="es">Jugar →</span>
       </div>
     </a>
-    <a class="card" href="https://edu-fpar.github.io/strange-mind/" data-href-en="https://edu-fpar.github.io/strange-mind/?lang=en">
-      <img src="https://raw.githubusercontent.com/edu-fpar/strange-mind/main/screenshots/turning-machine-fr.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/strange-mind/main/screenshots/turning-machine-en.png" alt="Strange Mind" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/strange-mind/" data-href-es="https://edu-fpar.github.io/strange-mind/es/" data-href-en="https://edu-fpar.github.io/strange-mind/?lang=en">
+      <img src="https://raw.githubusercontent.com/edu-fpar/strange-mind/main/screenshots/turning-machine-fr.png" data-src-es="https://raw.githubusercontent.com/edu-fpar/strange-mind/main/visuels/es/captures/turning-machine-es.png" data-src-en="https://raw.githubusercontent.com/edu-fpar/strange-mind/main/screenshots/turning-machine-en.png" alt="Strange Mind" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Dès 5 ans · mathématiques</span><span class="who" data-l="en">Age 5+ · maths</span>
+        <span class="who" data-l="fr">Dès 5 ans · mathématiques</span><span class="who" data-l="en">Age 5+ · maths</span><span class="who" data-l="es">Desde 5 años · matemáticas</span>
         <h2>🦉 Strange Mind</h2>
         <p data-l="fr">Des formes qui tournent pour sentir les rotations, les nombres complexes et les matrices, puis des mini-jeux vers les idées des équations de Maxwell, sans formule. Ici, la machine à tourner.</p>
-        <p data-l="en">Shapes that turn to get a feel for rotations, complex numbers and matrices, then mini-games towards the ideas behind Maxwell's equations, without formulas. Here, the turning machine.</p>
-        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
+        <p data-l="en">Shapes that turn to get a feel for rotations, complex numbers and matrices, then mini-games towards the ideas behind Maxwell's equations, without formulas. Here, the turning machine.</p><p data-l="es">Formas que giran para sentir las rotaciones, los números complejos y las matrices, y luego minijuegos hacia las ideas de las ecuaciones de Maxwell, sin fórmulas. Aquí, la máquina de girar.</p>
+        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span><span class="go" data-l="es">Jugar →</span>
       </div>
     </a>
     <a class="card" href="https://edu-fpar.github.io/latin-ukulele/">
       <img src="https://raw.githubusercontent.com/edu-fpar/latin-ukulele/main/img/interface.png" alt="Ukulele Latino" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Tous âges · musique</span><span class="who" data-l="en">All ages · music</span>
+        <span class="who" data-l="fr">Tous âges · musique</span><span class="who" data-l="en">All ages · music</span><span class="who" data-l="es">Todas las edades · música</span>
         <h2>🪕 Ukulele Latino</h2>
         <p data-l="fr">Un groupe virtuel (cumbia, son, bossa, swing, flamenco…) joue avec toi et accélère petit à petit : rythme, accords, écoute, picking. 106 exercices, extensibles avec n'importe quelle IA.</p>
-        <p data-l="en">A virtual band (cumbia, son, bossa, swing, flamenco…) plays along and gradually speeds up: rhythm, chords, listening, picking. 106 exercises, extendable with any AI.</p>
-        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
+        <p data-l="en">A virtual band (cumbia, son, bossa, swing, flamenco…) plays along and gradually speeds up: rhythm, chords, listening, picking. 106 exercises, extendable with any AI.</p><p data-l="es">Una banda virtual (cumbia, son, bossa, swing, flamenco…) toca contigo y acelera poco a poco: ritmo, acordes, escucha, punteo. 106 ejercicios, ampliables con cualquier IA.</p>
+        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span><span class="go" data-l="es">Jugar →</span>
       </div>
     </a>
-    <a class="card" href="https://edu-fpar.github.io/chess-famous-games/?game=opera&amp;move=16w" data-href-en="https://edu-fpar.github.io/chess-famous-games/en/?game=opera&amp;move=16w">
-      <img src="https://edu-fpar.github.io/chess-famous-games/visuels/fr/captures/key-moment-day.png" data-src-en="https://edu-fpar.github.io/chess-famous-games/visuels/en/captures/key-moment-day.png" alt="Chess Famous Games" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/chess-famous-games/?game=opera&amp;move=16w" data-href-es="https://edu-fpar.github.io/chess-famous-games/es/?game=opera&amp;move=16w" data-href-en="https://edu-fpar.github.io/chess-famous-games/en/?game=opera&amp;move=16w">
+      <img src="https://edu-fpar.github.io/chess-famous-games/visuels/fr/captures/key-moment-day.png" data-src-es="https://edu-fpar.github.io/chess-famous-games/visuels/es/captures/key-moment-day.png" data-src-en="https://edu-fpar.github.io/chess-famous-games/visuels/en/captures/key-moment-day.png" alt="Chess Famous Games" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Tous âges · échecs</span><span class="who" data-l="en">All ages · chess</span>
+        <span class="who" data-l="fr">Tous âges · échecs</span><span class="who" data-l="en">All ages · chess</span><span class="who" data-l="es">Todas las edades · ajedrez</span>
         <h2>♞ Chess Famous Games</h2>
         <p data-l="fr">14 parties d'échecs de légende à rejouer coup par coup : moments clés commentés, mode « Devinez le coup » pour la classe, questions préparées pour une IA, à vérifier sur l'échiquier.</p>
-        <p data-l="en">14 legendary chess games to replay move by move: annotated key moments, a "Guess the move" mode for the class, ready-made questions to ask an AI, to check on the board.</p>
-        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span>
+        <p data-l="en">14 legendary chess games to replay move by move: annotated key moments, a "Guess the move" mode for the class, ready-made questions to ask an AI, to check on the board.</p><p data-l="es">14 partidas de ajedrez legendarias para revivir jugada a jugada: momentos clave comentados, modo «Adivina la jugada» para la clase, preguntas preparadas para una IA, que se comprueban en el tablero.</p>
+        <span class="go" data-l="fr">Jouer →</span><span class="go" data-l="en">Play →</span><span class="go" data-l="es">Jugar →</span>
       </div>
     </a>
   </section>
 
-  <h2 class="pole" data-l="fr">En cours de création</h2><h2 class="pole" data-l="en">Work in progress</h2>
+  <h2 class="pole" data-l="fr">En cours de création</h2><h2 class="pole" data-l="en">Work in progress</h2><h2 class="pole" data-l="es">En construcción</h2>
   <p class="pole-sub" data-l="fr">Des prototypes jouables, encore en chantier : vos retours sont les bienvenus.</p>
-  <p class="pole-sub" data-l="en">Playable prototypes, still being built: your feedback is welcome.</p>
+  <p class="pole-sub" data-l="en">Playable prototypes, still being built: your feedback is welcome.</p><p class="pole-sub" data-l="es">Prototipos jugables, todavía en obras: tus comentarios son bienvenidos.</p>
   <section class="grid">
-    <a class="card" href="https://edu-fpar.github.io/nego-manga/" data-href-en="https://edu-fpar.github.io/nego-manga/?lang=en">
-      <img src="https://edu-fpar.github.io/nego-manga/visuels/fr/og.png" data-src-en="https://edu-fpar.github.io/nego-manga/visuels/en/og.png" alt="Nego Manga" loading="lazy">
+    <a class="card" href="https://edu-fpar.github.io/nego-manga/" data-href-es="https://edu-fpar.github.io/nego-manga/?lang=es" data-href-en="https://edu-fpar.github.io/nego-manga/?lang=en">
+      <img src="https://edu-fpar.github.io/nego-manga/visuels/fr/og.png" data-src-es="https://edu-fpar.github.io/nego-manga/visuels/es/og.png" data-src-en="https://edu-fpar.github.io/nego-manga/visuels/en/og.png" alt="Nego Manga" loading="lazy">
       <div class="body">
-        <span class="who" data-l="fr">Négociation · commerce, achats, RH</span><span class="who" data-l="en">Negotiation · sales, purchasing, HR</span>
+        <span class="who" data-l="fr">Négociation · commerce, achats, RH</span><span class="who" data-l="en">Negotiation · sales, purchasing, HR</span><span class="who" data-l="es">Negociación · ventas, compras, RR. HH.</span>
         <h2>💥 Nego Manga</h2>
         <p data-l="fr">S'entraîner à la négociation dans un manga vertical interactif : on lance un jeton (Colère, Silence, Si… alors…), la réaction se dessine case par case, et le profil caché de l'autre partie se devine. Français, anglais, espagnol ; export SCORM.</p>
-        <p data-l="en">Practise negotiation in an interactive vertical manga: throw a token (Anger, Silence, If… then…), watch the reaction drawn panel by panel, and guess the other party's hidden profile. English, French, Spanish; SCORM export.</p>
-        <span class="go" data-l="fr">Essayer →</span><span class="go" data-l="en">Try it →</span>
+        <p data-l="en">Practise negotiation in an interactive vertical manga: throw a token (Anger, Silence, If… then…), watch the reaction drawn panel by panel, and guess the other party's hidden profile. English, French, Spanish; SCORM export.</p><p data-l="es">Practicar la negociación en un manga vertical interactivo: lanzas una ficha (Enfado, Silencio, Si… entonces…), la reacción se dibuja viñeta a viñeta y adivinas el perfil oculto de la otra parte. Español, francés, inglés; exportación SCORM.</p>
+        <span class="go" data-l="fr">Essayer →</span><span class="go" data-l="en">Try it →</span><span class="go" data-l="es">Probar →</span>
       </div>
     </a>
   </section>
 
-  <h3 class="sec" data-l="fr">Aussi</h3><h3 class="sec" data-l="en">Also</h3>
+  <h3 class="sec" data-l="fr">Aussi</h3><h3 class="sec" data-l="en">Also</h3><h3 class="sec" data-l="es">También</h3>
   <section class="more">
     <a href="https://edu-fpar.github.io/services/"><b>🔌 Services</b>
-      <span data-l="fr">Enseigner le « vibe coding » avec des API.</span><span data-l="en">Teaching "vibe coding" with APIs.</span></a>
+      <span data-l="fr">Enseigner le « vibe coding » avec des API.</span><span data-l="en">Teaching "vibe coding" with APIs.</span><span data-l="es">Enseñar el «vibe coding» con API.</span></a>
     <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous"><b>🎬 YouTube</b>
-      <span data-l="fr">« En parlant de bureautique, formez-vous »</span><span data-l="en">"En parlant de bureautique, formez-vous" (in French)</span></a>
+      <span data-l="fr">« En parlant de bureautique, formez-vous »</span><span data-l="en">"En parlant de bureautique, formez-vous" (in French)</span><span data-l="es">«En parlant de bureautique, formez-vous» (en francés)</span></a>
   </section>
 </main>
 
@@ -336,7 +339,7 @@
       <div>
         <p class="foot-name">François Parlant</p>
         <p class="foot-role" data-l="fr">Formateur et enseignant dans le supérieur. Je conçois ces outils avec l'IA et j'apprends aux enseignants à faire les leurs.</p>
-        <p class="foot-role" data-l="en">Trainer and higher-education teacher. I build these tools with AI and teach other teachers to build their own.</p>
+        <p class="foot-role" data-l="en">Trainer and higher-education teacher. I build these tools with AI and teach other teachers to build their own.</p><p class="foot-role" data-l="es">Formador y docente de educación superior. Creo estas herramientas con IA y enseño a otros docentes a crear las suyas.</p>
       </div>
     </div>
     <div class="foot-soc">
@@ -350,33 +353,33 @@
       <a class="soc soc-github" href="https://github.com/edu-fpar" target="_blank" rel="noopener me"><svg aria-hidden="true"><use href="#s-github"/></svg>GitHub</a>
     </div>
     <p class="foot-msg" data-l="fr">✏️ Vous utilisez un de ces outils en cours ? <a href="https://www.linkedin.com/in/francois-parlant/" target="_blank" rel="noopener me">Dites-le-moi sur LinkedIn</a> ou dans une <a href="https://github.com/edu-fpar/edu-fpar/issues" target="_blank" rel="noopener me">issue GitHub</a> : vos retours m'aident à les améliorer et à les faire connaître.</p>
-    <p class="foot-msg" data-l="en">✏️ Using one of these tools in class? <a href="https://www.linkedin.com/in/francois-parlant/" target="_blank" rel="noopener me">Tell me on LinkedIn</a> or in a <a href="https://github.com/edu-fpar/edu-fpar/issues" target="_blank" rel="noopener me">GitHub issue</a>: your feedback helps me improve them and spread the word.</p>
+    <p class="foot-msg" data-l="en">✏️ Using one of these tools in class? <a href="https://www.linkedin.com/in/francois-parlant/" target="_blank" rel="noopener me">Tell me on LinkedIn</a> or in a <a href="https://github.com/edu-fpar/edu-fpar/issues" target="_blank" rel="noopener me">GitHub issue</a>: your feedback helps me improve them and spread the word.</p><p class="foot-msg" data-l="es">✏️ ¿Usas una de estas herramientas en clase? <a href="https://www.linkedin.com/in/francois-parlant/" target="_blank" rel="noopener me">Cuéntamelo en LinkedIn</a> o en una <a href="https://github.com/edu-fpar/edu-fpar/issues" target="_blank" rel="noopener me">issue de GitHub</a>: tus comentarios me ayudan a mejorarlas y a darlas a conocer.</p>
   </div>
   <div class="foot-legal">
     <p data-l="fr">© 2026 François Parlant · licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> : usage libre en classe et en formation, usage commercial sur accord.</p>
-    <p data-l="en">© 2026 François Parlant · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to use in class and in training, commercial use by agreement.</p>
-    <p><a href="about.html"><span data-l="fr">À propos · contact · partenariats · citer</span><span data-l="en">About · contact · partnerships · how to cite</span></a></p>
+    <p data-l="en">© 2026 François Parlant · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to use in class and in training, commercial use by agreement.</p><p data-l="es">© 2026 François Parlant · licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>: uso libre en clase y en formación, uso comercial previo acuerdo.</p>
+    <p><a href="about.html"><span data-l="fr">À propos · contact · partenariats · citer</span><span data-l="en">About · contact · partnerships · how to cite</span><span data-l="es">Acerca de · contacto · colaboraciones · cómo citar</span></a></p>
   </div>
 </footer>
 
 <script>
   (function () {
-    var html = document.documentElement, lb = document.getElementById('lang'), tb = document.getElementById('theme');
+    var html = document.documentElement, tb = document.getElementById('theme'), lbs = document.querySelectorAll('[data-lang]');
     function paint() {
       var en = html.lang === 'en';
-      lb.textContent = en ? 'FR' : 'EN';
+      var lg = html.lang;
+      lbs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lg ? 'true' : 'false'); });
       tb.textContent = html.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-      document.title = en ? 'edu-fpar — interactive teaching tools' : 'edu-fpar — outils pédagogiques interactifs';
-      document.querySelectorAll('[data-src-en]').forEach(function (i) {
-        if (!i.dataset.srcFr) i.dataset.srcFr = i.getAttribute('src');
-        i.setAttribute('src', en ? i.dataset.srcEn : i.dataset.srcFr);
-      });
-      document.querySelectorAll('[data-href-en]').forEach(function (a) {
-        if (!a.dataset.hrefFr) a.dataset.hrefFr = a.getAttribute('href');
-        a.setAttribute('href', en ? a.dataset.hrefEn : a.dataset.hrefFr);
-      });
+      document.title = lg === 'es' ? 'edu-fpar — herramientas pedagógicas interactivas' : en ? 'edu-fpar — interactive teaching tools' : 'edu-fpar — outils pédagogiques interactifs';
+      function pick(el, k) {
+        var fr = k + 'Fr', key = k + lg.charAt(0).toUpperCase() + lg.slice(1), at = k === 'src' ? 'src' : 'href';
+        if (!el.dataset[fr]) el.dataset[fr] = el.getAttribute(at);
+        el.setAttribute(at, el.dataset[key] || (lg === 'es' && el.dataset[k + 'En']) || el.dataset[fr]);
+      }
+      document.querySelectorAll('[data-src-en],[data-src-es]').forEach(function (i) { pick(i, 'src'); });
+      document.querySelectorAll('[data-href-en],[data-href-es]').forEach(function (a) { pick(a, 'href'); });
     }
-    lb.onclick = function () { html.lang = html.lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('edu-fpar.lang', html.lang); } catch (e) {} paint(); };
+    lbs.forEach(function (b) { b.onclick = function () { html.lang = b.dataset.lang; try { localStorage.setItem('edu-fpar.lang', html.lang); } catch (e) {} paint(); }; });
     tb.onclick = function () { var d = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; html.setAttribute('data-theme', d); try { localStorage.setItem('edu-fpar.theme', d); } catch (e) {} paint(); };
     paint();
   })();
