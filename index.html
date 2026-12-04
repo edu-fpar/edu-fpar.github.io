@@ -103,8 +103,8 @@
   .foot-card::after { content: "🎓"; position: absolute; right: 18px; top: 6px; font-size: 92px; opacity: .14; transform: rotate(12deg); pointer-events: none; }
   .foot-card > * { position: relative; }
   .foot-who { display: flex; align-items: center; gap: 14px; }
-  .foot-av { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #1e1b4b;
-    background: linear-gradient(135deg, #fde68a, #f59e0b); box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+  .foot-av { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block;
+    background: #b7dedb; box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
   .foot-name { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
   .foot-role { color: rgba(255,255,255,.82); font-size: 15px; max-width: 720px; }
   .foot-soc { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -339,7 +339,7 @@
 <footer class="wrap" id="contact">
   <div class="foot-card">
     <div class="foot-who">
-      <div class="foot-av" aria-hidden="true">FP</div>
+      <img class="foot-av" src="img/francois-parlant.jpg" alt="" width="56" height="56">
       <div>
         <p class="foot-name">François Parlant</p>
         <p class="foot-role" data-l="fr">Formateur et enseignant dans le supérieur. Je conçois ces outils avec l'IA et j'apprends aux enseignants à faire les leurs.</p>
