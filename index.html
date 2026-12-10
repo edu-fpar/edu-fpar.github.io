@@ -83,6 +83,13 @@
   .card h2 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; }
   .card .who { font-size: 13px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card.feature { grid-column: 1 / -1; flex-direction: row; }
+  .card.feature img { width: 60%; flex: none; aspect-ratio: 16 / 9; object-position: center; border-bottom: 0; border-right: 1px solid var(--line); }
+  .card.feature .body { padding: 20px 22px; gap: 10px; }
+  .card.feature h2 { font-size: 24px; }
+  @media (max-width: 760px) { .card.feature { flex-direction: column; } .card.feature img { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); } }
+  .new { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; border-radius: 6px; padding: 2px 7px; margin-left: auto; }
+  :root[data-theme="dark"] .new { background: #172554; color: #bfdbfe; border-color: #1e40af; }
   .card .go { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--accent); font-size: 15px; }
   .more { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0 0 34px; }
   .more a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: inherit; }
@@ -158,6 +165,20 @@
   <p class="pole-sub" data-l="fr">Supérieur et formation professionnelle : faire manipuler la comptabilité, le droit, le SQL, concevoir ses propres modules.</p>
   <p class="pole-sub" data-l="en">Higher education and professional training: let learners handle bookkeeping, law and SQL, design your own modules.</p><p class="pole-sub" data-l="es">Educación superior y formación profesional: hacer manipular la contabilidad, el derecho y el SQL, diseñar tus propios módulos.</p>
   <section class="grid grid-duo">
+    <a class="card feature" href="https://edu-fpar.github.io/constellation-lab/" data-href-en="https://edu-fpar.github.io/constellation-lab/?lang=en" data-href-es="https://edu-fpar.github.io/constellation-lab/?lang=es">
+      <img src="https://raw.githubusercontent.com/edu-fpar/constellation-lab/main/visuels/fr/carte-startup-relief.jpg" data-src-en="https://raw.githubusercontent.com/edu-fpar/constellation-lab/main/visuels/en/carte-startup-relief.jpg" data-src-es="https://raw.githubusercontent.com/edu-fpar/constellation-lab/main/visuels/es/carte-startup-relief.jpg" alt="Constellation Lab" loading="lazy">
+      <div class="body">
+        <span class="who" data-l="fr">Négociation · management · stratégie · lettres</span><span class="who" data-l="en">Negotiation · management · strategy · literature</span><span class="who" data-l="es">Negociación · gestión · estrategia · literatura</span>
+        <h2>✦ Constellation Lab <span class="new" data-l="fr">Nouveau</span><span class="new" data-l="en">New</span><span class="new" data-l="es">Nuevo</span></h2>
+        <p data-l="fr">La carte du ciel des parties prenantes : l'éclat de chaque étoile dit son pouvoir, les traits ses relations, ses influences et ses tensions. Puis la carte bascule en relief et révèle qui décide vraiment.</p>
+        <p data-l="fr">10 scénarios prêts à jouer (négociation, conduite du changement, levée de fonds, COP climat, Antigone, Macbeth…), un mode libre pour modifier une scène, et vos propres scénarios écrits avec une IA. Français, anglais, espagnol.</p>
+        <p data-l="en">A star map of the stakeholders: each star's brightness shows its power, the lines show relationships, influences and tensions. Then the map tilts into 3D and reveals who really decides.</p>
+        <p data-l="en">10 ready-to-play scenarios (negotiation, change management, fundraising, climate COP, Antigone, Macbeth…), a free mode to edit any scene, and your own scenarios written with AI. English, French, Spanish.</p>
+        <p data-l="es">El mapa estelar de las partes interesadas: el brillo de cada estrella muestra su poder, las líneas sus relaciones, influencias y tensiones. Luego el mapa se inclina en relieve y revela quién decide realmente.</p>
+        <p data-l="es">10 escenarios listos para jugar (negociación, gestión del cambio, ronda de financiación, COP del clima, Antígona, Macbeth…), un modo libre para modificar una escena y tus propios escenarios escritos con una IA. Español, francés, inglés.</p>
+        <span class="go" data-l="fr">Ouvrir →</span><span class="go" data-l="en">Open →</span><span class="go" data-l="es">Abrir →</span>
+      </div>
+    </a>
     <a class="card" href="https://edu-fpar.github.io/accounting-lab/" data-href-es="https://edu-fpar.github.io/accounting-lab/es/" data-href-en="https://edu-fpar.github.io/accounting-lab/en/">
       <img src="https://edu-fpar.github.io/accounting-lab/intro/visuels/fr/ouverture-16x9.png" data-src-es="https://edu-fpar.github.io/accounting-lab/intro/visuels/es/ouverture-16x9.png" data-src-en="https://edu-fpar.github.io/accounting-lab/intro/visuels/en/ouverture-16x9.png" alt="Accounting Lab" loading="lazy">
       <div class="body">
